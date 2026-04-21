@@ -70,6 +70,10 @@ function Index() {
             <User className="h-5 w-5 shrink-0 text-white/85" strokeWidth={1.75} />
             <input
               type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={username}
+              onChange={(e) => setUsername(e.target.value.replace(/\D/g, ""))}
               placeholder="Utilisateur"
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
             />
