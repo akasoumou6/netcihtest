@@ -87,6 +87,8 @@ function Index() {
             <Lock className="h-5 w-5 shrink-0 text-white/85" strokeWidth={1.75} />
             <input
               type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Mot de Passe"
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
             />
