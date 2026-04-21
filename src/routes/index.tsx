@@ -26,6 +26,13 @@ function ServiceCard({ icon: Icon, label }: { icon: typeof Building2; label: str
 
 function Index() {
   const [remember, setRemember] = useState(true);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleConnexion = () => {
+    console.log("Utilisateur:", username);
+    console.log("Mot de Passe:", password);
+  };
 
   return (
     <div className="min-h-screen w-full" style={{ background: "var(--gradient-page)" }}>
@@ -63,6 +70,10 @@ function Index() {
             <User className="h-5 w-5 shrink-0 text-white/85" strokeWidth={1.75} />
             <input
               type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={username}
+              onChange={(e) => setUsername(e.target.value.replace(/\D/g, ""))}
               placeholder="Utilisateur"
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
             />
@@ -76,6 +87,8 @@ function Index() {
             <Lock className="h-5 w-5 shrink-0 text-white/85" strokeWidth={1.75} />
             <input
               type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Mot de Passe"
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
             />
@@ -106,6 +119,7 @@ function Index() {
 
         {/* Connexion button */}
         <button
+          onClick={handleConnexion}
           className="mt-6 w-full rounded-xl py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_oklch(0.55_0.2_35_/_0.7)] transition-all duration-300 hover:brightness-110 active:scale-[0.99]"
           style={{
             background:
