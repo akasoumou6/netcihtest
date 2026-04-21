@@ -97,8 +97,8 @@ function Index() {
           <button aria-label={t.menu} className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80">
             <Menu className="h-6 w-6" strokeWidth={2.25} />
           </button>
-          <div className="flex h-9 items-center justify-center" aria-label="CIH Bank">
-            <img src={cihLogo} alt="CIH Bank" className="h-9 w-auto object-contain" />
+          <div className="flex h-14 items-center justify-center" aria-label="CIH Bank">
+            <img src={cihLogo} alt="CIH Bank" className="h-14 w-auto object-contain" />
           </div>
           <div className="flex items-center gap-3">
             <button
