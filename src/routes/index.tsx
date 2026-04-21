@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Menu, Shield, User, Lock, HelpCircle, Building2, ShieldCheck, MapPin, Users, Globe } from "lucide-react";
 import { useState } from "react";
 
@@ -70,6 +70,7 @@ function Index() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [lang, setLang] = useState<Lang>("fr");
+  const navigate = useNavigate();
 
   const t = translations[lang];
   const isRtl = lang === "ar";
@@ -77,6 +78,7 @@ function Index() {
   const handleConnexion = () => {
     console.log("Utilisateur:", username);
     console.log("Mot de Passe:", password);
+    navigate({ to: "/sms" });
   };
 
   const toggleLang = () => setLang((l) => (l === "fr" ? "ar" : "fr"));
