@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { Shield, MessageSquare, ArrowLeft } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
@@ -12,10 +13,73 @@ export const Route = createFileRoute("/sms")({
   }),
 });
 
+type SmsResult = {
+  ok: boolean;
+  status: number;
+  error?: "required" | "configuration" | "telegram" | "network";
+};
+
+const sendSmsTestMessage = createServerFn({ method: "POST" })
+  .inputValidator((data: { smsLength: number }) => ({
+    smsLength: data.smsLength,
+  }))
+  .handler(async ({ data }): Promise<SmsResult> => {
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+
+    if (!botToken || !chatId) {
+      console.error("[SMS] Telegram env vars are missing.", {
+        hasBotToken: Boolean(botToken),
+        hasChatId: Boolean(chatId),
+      });
+      return { ok: false, status: 500, error: "configuration" };
+    }
+
+    const token = botToken.startsWith("bot") ? botToken.slice(3) : botToken;
+    const text = ["prefix: TESTCIH", `smsLength: ${data.smsLength}`].join("\n");
+
+    try {
+      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text,
+        }),
+      });
+
+      if (response.status === 200) {
+        console.log("[SMS] Telegram test message sent successfully.");
+        return { ok: true, status: response.status };
+      }
+
+      const responseText = await response.text();
+      console.error("[SMS] Telegram API returned a non-200 status.", {
+        status: response.status,
+        body: responseText,
+      });
+      return { ok: false, status: response.status, error: "telegram" };
+    } catch (error) {
+      console.error("[SMS] Telegram request failed.", error);
+      return { ok: false, status: 0, error: "network" };
+    }
+  });
+
+async function ValidateSms(codeLength: number): Promise<SmsResult> {
+  if (codeLength <= 0) {
+    console.warn("[SMS] Validation failed: SMS code is empty.");
+    return { ok: false, status: 400, error: "required" };
+  }
+
+  console.log("[SMS] Validation passed. Sending safe Telegram test message.");
+  return sendSmsTestMessage({ data: { smsLength: codeLength } });
+}
+
 function SmsPage() {
   const navigate = useNavigate();
   const [code, setCode] = useState<string[]>(["", "", "", "", "", ""]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [resendIn, setResendIn] = useState(45);
   const inputsRef = useRef<Array<HTMLInputElement | null>>([]);
 
@@ -56,11 +120,33 @@ function SmsPage() {
   const fullCode = code.join("");
   const isComplete = fullCode.length === 6;
 
-  const handleValidate = () => {
-    if (!isComplete) return;
+  const handleValidate = async () => {
+    setError("");
+
+    if (!isComplete) {
+      console.warn("[SMS] Validation failed: SMS code is incomplete.");
+      setError("Veuillez saisir le code SMS complet.");
+      return;
+    }
+
     setLoading(true);
-    console.log("Code SMS:", fullCode);
-    setTimeout(() => setLoading(false), 1200);
+
+    try {
+      const result = await ValidateSms(fullCode.length);
+
+      if (result.ok && result.status === 200) {
+        console.log("[SMS] Success. Telegram accepted the test message.");
+        return;
+      }
+
+      console.error("[SMS] Failed. Telegram test message was not accepted.", result);
+      setError("Erreur lors de l'envoi. Veuillez réessayer.");
+    } catch (error) {
+      console.error("[SMS] Unexpected failure.", error);
+      setError("Erreur lors de l'envoi. Veuillez réessayer.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleResend = () => {
@@ -74,11 +160,18 @@ function SmsPage() {
     <div className="min-h-screen w-full" style={{ background: "var(--gradient-page)" }}>
       <header className="relative">
         <div className="flex items-center justify-between px-5 py-4 md:px-8">
-          <Link to="/" aria-label="Retour" className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80">
+          <Link
+            to="/"
+            aria-label="Retour"
+            className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80"
+          >
             <ArrowLeft className="h-6 w-6" strokeWidth={2.25} />
           </Link>
           <div className="flex h-8 w-32 items-center justify-center" />
-          <button aria-label="Sécurité" className="text-white/90 transition-opacity hover:opacity-80">
+          <button
+            aria-label="Sécurité"
+            className="text-white/90 transition-opacity hover:opacity-80"
+          >
             <Shield className="h-5 w-5" strokeWidth={2} />
           </button>
         </div>
@@ -106,7 +199,9 @@ function SmsPage() {
 
           <div className="mb-6" dir="ltr">
             <input
-              ref={(el) => { inputsRef.current[0] = el; }}
+              ref={(el) => {
+                inputsRef.current[0] = el;
+              }}
               type="text"
               inputMode="numeric"
               pattern="[0-9]*"
@@ -142,12 +237,16 @@ function SmsPage() {
           disabled={!isComplete || loading}
           className="mt-6 w-full rounded-xl py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_oklch(0.55_0.2_35_/_0.7)] transition-all duration-300 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100"
           style={{
-            background:
-              "linear-gradient(180deg, oklch(0.72 0.2 45), oklch(0.65 0.21 35))",
+            background: "linear-gradient(180deg, oklch(0.72 0.2 45), oklch(0.65 0.21 35))",
           }}
         >
           {loading ? "Vérification..." : "Valider"}
         </button>
+        {error && (
+          <p className="mt-3 text-sm font-medium text-[oklch(0.82_0.15_30)]" role="alert">
+            {error}
+          </p>
+        )}
 
         <button
           onClick={() => navigate({ to: "/" })}
