@@ -101,16 +101,19 @@ function Index() {
           <div className="mt-5 flex items-center justify-between">
             <span className="text-sm text-white/90">Se souvenir de moi</span>
             <button
+              type="button"
               role="switch"
               aria-checked={remember}
               onClick={() => setRemember((v) => !v)}
-              className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${
-                remember ? "bg-[oklch(0.72_0.18_150)]" : "bg-white/20"
+              className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border border-white/10 transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                remember
+                  ? "bg-[oklch(0.7_0.17_150)] shadow-[inset_0_1px_2px_oklch(0_0_0_/_0.3),0_0_12px_oklch(0.7_0.17_150_/_0.45)]"
+                  : "bg-white/15 shadow-[inset_0_1px_2px_oklch(0_0_0_/_0.25)]"
               }`}
             >
               <span
-                className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${
-                  remember ? "translate-x-5" : "translate-x-0.5"
+                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition-transform duration-300 ${
+                  remember ? "translate-x-6" : "translate-x-1"
                 }`}
               />
             </button>
