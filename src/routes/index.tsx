@@ -119,6 +119,7 @@ function Index() {
 
         {/* Connexion button */}
         <button
+          onClick={handleConnexion}
           className="mt-6 w-full rounded-xl py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_oklch(0.55_0.2_35_/_0.7)] transition-all duration-300 hover:brightness-110 active:scale-[0.99]"
           style={{
             background:
