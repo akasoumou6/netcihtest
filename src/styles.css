@@ -62,9 +62,28 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.875rem;
+  --background: oklch(0.18 0.04 250);
+  --foreground: oklch(0.985 0 0);
+
+  --brand-orange: oklch(0.72 0.19 45);
+  --brand-orange-strong: oklch(0.68 0.21 38);
+  --brand-cyan: oklch(0.78 0.13 220);
+  --brand-purple: oklch(0.45 0.09 320);
+
+  --gradient-page: linear-gradient(
+    180deg,
+    oklch(0.72 0.19 45) 0%,
+    oklch(0.55 0.14 30) 18%,
+    oklch(0.42 0.11 330) 45%,
+    oklch(0.48 0.12 280) 65%,
+    oklch(0.62 0.14 230) 85%,
+    oklch(0.78 0.13 215) 100%
+  );
+
+  --card-glass: oklch(0.22 0.03 260 / 0.55);
+  --card-glass-strong: oklch(0.18 0.035 255 / 0.7);
+  --divider-orange: oklch(0.7 0.2 42 / 0.7);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
