@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Menu, Shield, User, Lock, HelpCircle, Building2, ShieldCheck, MapPin, Users, Globe } from "lucide-react";
 import { useState } from "react";
+import cihLogo from "@/assets/cih-logo.png";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -96,8 +97,8 @@ function Index() {
           <button aria-label={t.menu} className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80">
             <Menu className="h-6 w-6" strokeWidth={2.25} />
           </button>
-          <div className="flex h-8 w-32 items-center justify-center" aria-label="Logo placeholder">
-            {/* Logo placeholder — intentionally blank */}
+          <div className="flex h-9 items-center justify-center" aria-label="CIH Bank">
+            <img src={cihLogo} alt="CIH Bank" className="h-9 w-auto object-contain" />
           </div>
           <div className="flex items-center gap-3">
             <button
