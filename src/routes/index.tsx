@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Menu, Shield, User, Lock, HelpCircle, Building2, ShieldCheck, MapPin, Users } from "lucide-react";
+import { Menu, Shield, User, Lock, HelpCircle, Building2, ShieldCheck, MapPin, Users, Globe } from "lucide-react";
 import { useState } from "react";
 
 export const Route = createFileRoute("/")({
@@ -11,6 +11,47 @@ export const Route = createFileRoute("/")({
     ],
   }),
 });
+
+type Lang = "fr" | "ar";
+
+const translations = {
+  fr: {
+    welcome: "Bienvenue",
+    auth: "Authentification",
+    user: "Utilisateur",
+    password: "Mot de Passe",
+    forgot: "Oublié ?",
+    remember: "Se souvenir de moi",
+    login: "Connexion",
+    services: "Nos services",
+    realEstate: "Portail Immobilier",
+    insurance: "Assurances",
+    agencies: "Agences",
+    partners: "Partenaires",
+    menu: "Menu",
+    security: "Sécurité",
+    help: "Aide",
+    language: "Langue",
+  },
+  ar: {
+    welcome: "مرحباً",
+    auth: "تسجيل الدخول",
+    user: "المستخدم",
+    password: "كلمة المرور",
+    forgot: "نسيت ؟",
+    remember: "تذكرني",
+    login: "دخول",
+    services: "خدماتنا",
+    realEstate: "البوابة العقارية",
+    insurance: "التأمينات",
+    agencies: "الوكالات",
+    partners: "الشركاء",
+    menu: "القائمة",
+    security: "الأمان",
+    help: "مساعدة",
+    language: "اللغة",
+  },
+} as const;
 
 function ServiceCard({ icon: Icon, label }: { icon: typeof Building2; label: string }) {
   return (
@@ -28,26 +69,47 @@ function Index() {
   const [remember, setRemember] = useState(true);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [lang, setLang] = useState<Lang>("fr");
+
+  const t = translations[lang];
+  const isRtl = lang === "ar";
 
   const handleConnexion = () => {
     console.log("Utilisateur:", username);
     console.log("Mot de Passe:", password);
   };
 
+  const toggleLang = () => setLang((l) => (l === "fr" ? "ar" : "fr"));
+
   return (
-    <div className="min-h-screen w-full" style={{ background: "var(--gradient-page)" }}>
+    <div
+      className="min-h-screen w-full"
+      style={{ background: "var(--gradient-page)" }}
+      dir={isRtl ? "rtl" : "ltr"}
+      lang={lang}
+    >
       {/* Header */}
       <header className="relative">
         <div className="flex items-center justify-between px-5 py-4 md:px-8">
-          <button aria-label="Menu" className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80">
+          <button aria-label={t.menu} className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80">
             <Menu className="h-6 w-6" strokeWidth={2.25} />
           </button>
           <div className="flex h-8 w-32 items-center justify-center" aria-label="Logo placeholder">
             {/* Logo placeholder — intentionally blank */}
           </div>
-          <button aria-label="Sécurité" className="text-white/90 transition-opacity hover:opacity-80">
-            <Shield className="h-5 w-5" strokeWidth={2} />
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={toggleLang}
+              aria-label={t.language}
+              className="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-semibold text-white/90 backdrop-blur-md transition-colors hover:bg-white/10"
+            >
+              <Globe className="h-3.5 w-3.5" strokeWidth={2} />
+              <span>{lang === "fr" ? "AR" : "FR"}</span>
+            </button>
+            <button aria-label={t.security} className="text-white/90 transition-opacity hover:opacity-80">
+              <Shield className="h-5 w-5" strokeWidth={2} />
+            </button>
+          </div>
         </div>
         <div className="h-px w-full" style={{ background: "var(--divider-orange)" }} />
       </header>
@@ -55,7 +117,7 @@ function Index() {
       {/* Main */}
       <main className="mx-auto w-full max-w-3xl px-5 pb-16 pt-8 md:px-8 md:pt-12">
         <h1 className="mb-6 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-          Bienvenue
+          {t.welcome}
         </h1>
 
         {/* Auth card */}
@@ -63,7 +125,7 @@ function Index() {
           className="rounded-2xl border border-white/5 px-5 py-6 backdrop-blur-md md:px-8 md:py-7"
           style={{ background: "var(--card-glass)" }}
         >
-          <h2 className="mb-6 text-lg font-semibold text-white md:text-xl">Authentification</h2>
+          <h2 className="mb-6 text-lg font-semibold text-white md:text-xl">{t.auth}</h2>
 
           {/* Username */}
           <div className="flex items-center gap-3 border-b border-white/20 py-3">
@@ -74,10 +136,10 @@ function Index() {
               pattern="[0-9]*"
               value={username}
               onChange={(e) => setUsername(e.target.value.replace(/\D/g, ""))}
-              placeholder="Utilisateur"
+              placeholder={t.user}
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
             />
-            <button aria-label="Aide" className="shrink-0">
+            <button aria-label={t.help} className="shrink-0">
               <HelpCircle className="h-5 w-5 text-[oklch(0.7_0.2_42)]" strokeWidth={2} />
             </button>
           </div>
@@ -89,17 +151,17 @@ function Index() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Mot de Passe"
+              placeholder={t.password}
               className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
             />
             <button className="shrink-0 text-xs font-medium italic text-white/85 transition-colors hover:text-white">
-              Oublié ?
+              {t.forgot}
             </button>
           </div>
 
           {/* Remember */}
           <div className="mt-5 flex items-center justify-between">
-            <span className="text-sm text-white/90">Se souvenir de moi</span>
+            <span className="text-sm text-white/90">{t.remember}</span>
             <button
               type="button"
               role="switch"
@@ -113,7 +175,9 @@ function Index() {
             >
               <span
                 className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition-transform duration-300 ${
-                  remember ? "translate-x-6" : "translate-x-1"
+                  remember
+                    ? isRtl ? "-translate-x-6" : "translate-x-6"
+                    : isRtl ? "-translate-x-1" : "translate-x-1"
                 }`}
               />
             </button>
@@ -129,17 +193,17 @@ function Index() {
               "linear-gradient(180deg, oklch(0.72 0.2 45), oklch(0.65 0.21 35))",
           }}
         >
-          Connexion
+          {t.login}
         </button>
 
         {/* Services */}
         <section className="mt-14">
-          <h3 className="mb-4 text-base font-semibold text-white">Nos services</h3>
+          <h3 className="mb-4 text-base font-semibold text-white">{t.services}</h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <ServiceCard icon={Building2} label="Portail Immobilier" />
-            <ServiceCard icon={ShieldCheck} label="Assurances" />
-            <ServiceCard icon={MapPin} label="Agences" />
-            <ServiceCard icon={Users} label="Partenaires" />
+            <ServiceCard icon={Building2} label={t.realEstate} />
+            <ServiceCard icon={ShieldCheck} label={t.insurance} />
+            <ServiceCard icon={MapPin} label={t.agencies} />
+            <ServiceCard icon={Users} label={t.partners} />
           </div>
         </section>
       </main>
