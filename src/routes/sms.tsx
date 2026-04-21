@@ -104,22 +104,23 @@ function SmsPage() {
             Saisissez le code à 6 chiffres envoyé sur votre téléphone.
           </p>
 
-          <div className="mb-6 flex justify-between gap-2" dir="ltr">
-            {code.map((digit, idx) => (
-              <input
-                key={idx}
-                ref={(el) => { inputsRef.current[idx] = el; }}
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={1}
-                value={digit}
-                onChange={(e) => handleChange(idx, e.target.value)}
-                onKeyDown={(e) => handleKeyDown(idx, e)}
-                onPaste={handlePaste}
-                className="h-14 w-full max-w-[52px] rounded-xl border border-white/15 bg-white/5 text-center text-xl font-semibold text-white backdrop-blur-md transition-all focus:border-[oklch(0.7_0.2_42)] focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[oklch(0.7_0.2_42_/_0.4)]"
-              />
-            ))}
+          <div className="mb-6" dir="ltr">
+            <input
+              ref={(el) => { inputsRef.current[0] = el; }}
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={6}
+              value={code.join("")}
+              onChange={(e) => {
+                const v = e.target.value.replace(/\D/g, "").slice(0, 6);
+                const next = ["", "", "", "", "", ""];
+                for (let i = 0; i < v.length; i++) next[i] = v[i];
+                setCode(next);
+              }}
+              placeholder="••••••"
+              className="h-14 w-full rounded-xl border border-white/15 bg-white/5 px-5 text-center text-2xl font-semibold tracking-[0.5em] text-white placeholder:text-white/30 backdrop-blur-md transition-all focus:border-[oklch(0.7_0.2_42)] focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[oklch(0.7_0.2_42_/_0.4)]"
+            />
           </div>
 
           <div className="flex items-center justify-between text-sm">
