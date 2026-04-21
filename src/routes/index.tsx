@@ -1,26 +1,131 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Menu, Shield, User, Lock, HelpCircle, Building2, ShieldCheck, MapPin, Users } from "lucide-react";
+import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "CIH Bank — Espace Client" },
+      { name: "description", content: "Connectez-vous à votre espace client CIH Bank pour accéder à vos services bancaires en ligne." },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function ServiceCard({ icon: Icon, label }: { icon: typeof Building2; label: string }) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
+    <button
+      type="button"
+      className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-white/5 bg-[oklch(0.22_0.04_245_/_0.55)] px-6 py-10 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-[oklch(0.25_0.04_245_/_0.65)] hover:shadow-[0_20px_50px_-20px_oklch(0_0_0_/_0.5)]"
     >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+      <Icon className="h-8 w-8 text-white/90" strokeWidth={1.75} />
+      <span className="text-sm font-medium tracking-wide text-white/95">{label}</span>
+    </button>
   );
 }
 
 function Index() {
-  return <PlaceholderIndex />;
+  const [remember, setRemember] = useState(true);
+
+  return (
+    <div className="min-h-screen w-full" style={{ background: "var(--gradient-page)" }}>
+      {/* Header */}
+      <header className="relative">
+        <div className="flex items-center justify-between px-5 py-4 md:px-8">
+          <button aria-label="Menu" className="text-[oklch(0.85_0.13_215)] transition-opacity hover:opacity-80">
+            <Menu className="h-6 w-6" strokeWidth={2.25} />
+          </button>
+          <div className="flex h-8 w-32 items-center justify-center" aria-label="Logo placeholder">
+            {/* Logo placeholder — intentionally blank */}
+          </div>
+          <button aria-label="Sécurité" className="text-white/90 transition-opacity hover:opacity-80">
+            <Shield className="h-5 w-5" strokeWidth={2} />
+          </button>
+        </div>
+        <div className="h-px w-full" style={{ background: "var(--divider-orange)" }} />
+      </header>
+
+      {/* Main */}
+      <main className="mx-auto w-full max-w-3xl px-5 pb-16 pt-8 md:px-8 md:pt-12">
+        <h1 className="mb-6 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+          Bienvenue
+        </h1>
+
+        {/* Auth card */}
+        <section
+          className="rounded-2xl border border-white/5 px-5 py-6 backdrop-blur-md md:px-8 md:py-7"
+          style={{ background: "var(--card-glass)" }}
+        >
+          <h2 className="mb-6 text-lg font-semibold text-white md:text-xl">Authentification</h2>
+
+          {/* Username */}
+          <div className="flex items-center gap-3 border-b border-white/20 py-3">
+            <User className="h-5 w-5 shrink-0 text-white/85" strokeWidth={1.75} />
+            <input
+              type="text"
+              placeholder="Utilisateur"
+              className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
+            />
+            <button aria-label="Aide" className="shrink-0">
+              <HelpCircle className="h-5 w-5 text-[oklch(0.7_0.2_42)]" strokeWidth={2} />
+            </button>
+          </div>
+
+          {/* Password */}
+          <div className="flex items-center gap-3 border-b border-white/20 py-3">
+            <Lock className="h-5 w-5 shrink-0 text-white/85" strokeWidth={1.75} />
+            <input
+              type="password"
+              placeholder="Mot de Passe"
+              className="flex-1 bg-transparent text-sm text-white placeholder:text-white/60 focus:outline-none"
+            />
+            <button className="shrink-0 text-xs font-medium italic text-white/85 transition-colors hover:text-white">
+              Oublié ?
+            </button>
+          </div>
+
+          {/* Remember */}
+          <div className="mt-5 flex items-center justify-between">
+            <span className="text-sm text-white/90">Se souvenir de moi</span>
+            <button
+              role="switch"
+              aria-checked={remember}
+              onClick={() => setRemember((v) => !v)}
+              className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${
+                remember ? "bg-[oklch(0.72_0.18_150)]" : "bg-white/20"
+              }`}
+            >
+              <span
+                className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${
+                  remember ? "translate-x-5" : "translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
+        </section>
+
+        {/* Connexion button */}
+        <button
+          className="mt-6 w-full rounded-xl py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_oklch(0.55_0.2_35_/_0.7)] transition-all duration-300 hover:brightness-110 active:scale-[0.99]"
+          style={{
+            background:
+              "linear-gradient(180deg, oklch(0.72 0.2 45), oklch(0.65 0.21 35))",
+          }}
+        >
+          Connexion
+        </button>
+
+        {/* Services */}
+        <section className="mt-14">
+          <h3 className="mb-4 text-base font-semibold text-white">Nos services</h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <ServiceCard icon={Building2} label="Portail Immobilier" />
+            <ServiceCard icon={ShieldCheck} label="Assurances" />
+            <ServiceCard icon={MapPin} label="Agences" />
+            <ServiceCard icon={Users} label="Partenaires" />
+          </div>
+        </section>
+      </main>
+    </div>
+  );
 }
