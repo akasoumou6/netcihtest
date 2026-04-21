@@ -26,6 +26,13 @@ function ServiceCard({ icon: Icon, label }: { icon: typeof Building2; label: str
 
 function Index() {
   const [remember, setRemember] = useState(true);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleConnexion = () => {
+    console.log("Utilisateur:", username);
+    console.log("Mot de Passe:", password);
+  };
 
   return (
     <div className="min-h-screen w-full" style={{ background: "var(--gradient-page)" }}>
